@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern and responsive weather application to get real-time weather updates for any city.">
+    <title>SkyCast | Real-time Weather Insights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <div class="app-container" id="app">
+        <header class="app-header">
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i data-feather="search" class="search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search city..." aria-label="Search city">
+                    <button id="search-btn" class="primary-btn">
+                        <span>Search</span>
+                    </button>
+                    <button id="location-btn" class="icon-btn" title="Use current location">
+                        <i data-feather="map-pin"></i>
+                    </button>
+                </div>
+                <div id="history-dropdown" class="history-dropdown hidden">
+                    <div class="history-header">
+                        <span>Recent Searches</span>
+                        <button id="clear-history">Clear</button>
+                    </div>
+                    <ul id="history-list"></ul>
+                </div>
+            </div>
+        </header>
+
+        <main class="weather-content">
+            <div id="loading" class="loader-wrapper hidden">
+                <div class="loader"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="error-message" class="error-container hidden">
+                <i data-feather="alert-circle"></i>
+                <p id="error-text">City not found. Please try again.</p>
+            </div>
+
+            <div id="weather-display" class="weather-card">
+                <div class="top-row">
+                    <div class="location-info">
+                        <h1 id="city-name">--</h1>
+                        <p id="date-string">--</p>
+                    </div>
+                    <div class="unit-toggle">
+                        <span class="unit active" id="unit-c">°C</span>
+                        <div class="toggle-switch" id="toggle-units">
+                            <div class="switch-handle"></div>
+                        </div>
+                        <span class="unit" id="unit-f">°F</span>
+                    </div>
+                </div>
+
+                <div class="main-weather">
+                    <div class="weather-icon-container">
+                        <img id="weather-icon" src="" alt="Weather condition icon" class="hidden">
+                        <div id="icon-placeholder" class="icon-placeholder">
+                            <i data-feather="cloud"></i>
+                        </div>
+                    </div>
+                    <div class="temp-container">
+                        <h2 id="current-temp">--</h2>
+                        <p id="weather-desc">--</p>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <i data-feather="thermometer"></i>
+                        <div class="detail-info">
+                            <p class="label">Feels Like</p>
+                            <p class="value" id="feels-like">--</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i data-feather="droplet"></i>
+                        <div class="detail-info">
+                            <p class="label">Humidity</p>
+                            <p class="value" id="humidity">--</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i data-feather="wind"></i>
+                        <div class="detail-info">
+                            <p class="label">Wind Speed</p>
+                            <p class="value" id="wind-speed">--</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i data-feather="eye"></i>
+                        <div class="detail-info">
+                            <p class="label">Visibility</p>
+                            <p class="value" id="visibility">--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Data provided by OpenWeatherMap</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
